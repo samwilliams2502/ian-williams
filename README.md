@@ -12,6 +12,9 @@ Plain HTML and CSS. No build step. Hosted on GitHub Pages.
 - **Rename the consultancy / add the email:** edit `config.js` only. Also update the name in the `<title>` line of `index.html` so it's right for search engines before the script runs.
 - **Edit wording or career history:** `index.html`. Career rows are in the `rows` list near the bottom.
 
+## After editing styles.css or config.js
+Bump the `?v=2` number on its line in `index.html` (to `?v=3` and so on). Otherwise browsers can keep the old copy for a while and the page looks broken.
+
 ## Publish on GitHub Pages
 1. Create a new repository  and upload these files to the root.
 2. Settings > Pages > Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
