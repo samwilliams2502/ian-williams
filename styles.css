@@ -53,7 +53,8 @@ nav a { color: var(--on-dark-mute); text-decoration: none; font-size: 15px; padd
 nav a:hover { color: var(--on-dark); }
 nav { align-items: center; }
 nav .div { width: 1px; height: 18px; background: rgba(255,255,255,.2); }
-nav a.ext { color: #9cc6e6; }
+nav a.ext { color: #9cc6e6; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; margin: -6px -10px; }
+nav a.ext:focus-visible { outline: 2px solid #9cc6e6; outline-offset: 0; border-radius: 4px; }
 nav a.ext:hover { color: #cfe4f3; }
 nav a[hidden] { display: none; }
 
