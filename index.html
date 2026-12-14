@@ -113,23 +113,30 @@
   }
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // Career rows: [firm, role, start year, end year (null = present)]
+  // Career: one entry per company, roles in order [role, start year, end year (null = present)]
+  // Within a company, each role gets the next colour in LEVELS, so role changes inside one firm stand out.
   const start = 1996, now = new Date().getFullYear() + 1;
-  const rows = [
-    ['SG Hambros', 'Vice President, M&A', 1996.7, 2002.9],
-    ['Arbuthnot Securities', 'Director, Corporate Finance', 2004.3, 2008.0],
-    ['Lyceum Capital', 'Origination Director', 2008.0, 2016.0],
-    ['Lyceum Capital', 'Partner', 2016.0, 2018.6],
-    ['EPIC Investment Partners', 'Managing Director', 2018.7, 2025.95],
-    ['EPIC Investment Partners', 'Senior Adviser', 2026.0, null]
+  const LEVELS = ['#17232e', '#2c6e9b', '#8fb0c9'];
+  const career = [
+    ['SG Hambros', [['Vice President, M&A', 1996.7, 2002.9]]],
+    ['Arbuthnot Securities', [['Director, Corporate Finance', 2004.3, 2008.0]]],
+    ['Lyceum Capital', [['Origination Director', 2008.0, 2016.0], ['Partner', 2016.0, 2018.6]]],
+    ['EPIC Investment Partners', [['Managing Director', 2018.7, 2025.95], ['Senior Adviser', 2026.0, null]]],
+    ['Mactavish', [['Strategic Adviser, Private Capital', 2026.0, null]]]
   ];
   const span = now - start;
   const yr = v => v == null ? 'present' : Math.floor(v);
-  document.getElementById('tl').innerHTML = rows.map(([f, r, a, b]) => {
-    const end = b == null ? now : b;
-    const l = (a - start) / span * 100, w = Math.max((end - a) / span * 100, 1.5);
-    return '<li><div class="lab"><b>' + f + '</b> ' + r + ' <i>' + yr(a) + '–' + yr(b) + '</i></div>' +
-      '<div class="track"><span' + (b == null ? ' class="now"' : '') + ' style="margin-left:' + l.toFixed(2) + '%;width:' + w.toFixed(2) + '%"></span></div></li>';
+  const shade = i => LEVELS[i % LEVELS.length];
+  document.getElementById('tl').innerHTML = career.map(([firm, roles]) => {
+    const labs = roles.map(([r, a, b], i) =>
+      '<span class="role"><i class="sw" style="background:' + shade(i) + '"></i>' + r +
+      ' <em>' + yr(a) + '–' + yr(b) + '</em></span>').join('');
+    const segs = roles.map(([r, a, b], i) => {
+      const end = b == null ? now : b;
+      const l = (a - start) / span * 100, w = Math.max((end - a) / span * 100, 1.5);
+      return '<span title="' + r + '" style="left:' + l.toFixed(2) + '%;width:' + w.toFixed(2) + '%;background:' + shade(i) + '"></span>';
+    }).join('');
+    return '<li><div class="lab"><b>' + firm + '</b>' + labs + '</div><div class="track">' + segs + '</div></li>';
   }).join('');
   document.getElementById('axis').innerHTML = [1996, 2001, 2006, 2011, 2016, 2021]
     .map(y => '<span style="left:' + ((y - start) / span * 100).toFixed(2) + '%">' + y + '</span>').join('');

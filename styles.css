@@ -89,11 +89,12 @@ nav a:hover { color: var(--on-dark); }
 .tl li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 6px 32px; align-items: center;
   padding: 14px 0; border-bottom: 1px solid var(--line); }
 .lab { font-size: 16px; }
-.lab b { font-weight: 600; display: block; }
-.lab i { font-style: normal; color: var(--mute); margin-left: 6px; font-variant-numeric: tabular-nums; }
-.track { position: relative; height: 10px; background: rgba(23,35,46,.07); border-radius: 5px; }
-.track span { display: block; height: 100%; background: var(--slate); border-radius: 5px; }
-.track span.now { background: var(--accent); }
+.lab b { font-weight: 600; display: block; margin-bottom: 2px; }
+.role { display: block; color: var(--ink); }
+.role em { font-style: normal; color: var(--mute); margin-left: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; vertical-align: 1px; }
+.track { position: relative; height: 12px; background: rgba(23,35,46,.07); border-radius: 6px; }
+.track span { position: absolute; top: 0; height: 100%; border-radius: 6px; box-shadow: 0 0 0 2px var(--stone); }
 .axis { position: relative; height: 28px; margin-left: calc((100% - 32px) / 2.6 + 32px); font-size: 13px; color: var(--mute);
   font-variant-numeric: tabular-nums; margin-top: 8px; }
 .axis span { position: absolute; top: 0; transform: translateX(-2px); }
