@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <script src="config.js?v=2"></script>
 </head>
 <body>
@@ -21,6 +21,9 @@
       <a href="#work">Advisory</a>
       <a href="#career">Career</a>
       <a href="#contact">Contact</a>
+      <span class="div" aria-hidden="true"></span>
+      <a class="ext" id="h-email" href="#" hidden>Email</a>
+      <a class="ext" id="h-linkedin" href="https://www.linkedin.com/in/ian-williams-9955848/" rel="noopener">LinkedIn</a>
     </nav>
   </div>
 </header>
@@ -104,11 +107,13 @@
     document.title = 'Ian Williams | ' + S.brand;
   }
   const em = document.getElementById('email');
-  if (S.email) { em.textContent = S.email; em.href = 'mailto:' + S.email; }
+  const hem = document.getElementById('h-email');
+  if (S.email) { em.textContent = S.email; em.href = 'mailto:' + S.email; hem.href = 'mailto:' + S.email; hem.title = S.email; hem.hidden = false; }
   else { em.removeAttribute('href'); em.classList.add('pending'); }
   if (S.linkedin) {
     const li = document.getElementById('linkedin');
     li.href = S.linkedin;
+    document.getElementById('h-linkedin').href = S.linkedin;
     li.textContent = S.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
   }
   document.getElementById('yr').textContent = new Date().getFullYear();

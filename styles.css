@@ -51,6 +51,11 @@ h3 { font-size: 24px; line-height: 1.2; margin: 44px 0 14px; }
 nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 nav a { color: var(--on-dark-mute); text-decoration: none; font-size: 15px; padding: 10px 0; }
 nav a:hover { color: var(--on-dark); }
+nav { align-items: center; }
+nav .div { width: 1px; height: 18px; background: rgba(255,255,255,.2); }
+nav a.ext { color: #9cc6e6; }
+nav a.ext:hover { color: #cfe4f3; }
+nav a[hidden] { display: none; }
 
 /* Hero */
 .hero { background: var(--slate); color: var(--on-dark); padding: clamp(40px, 7vw, 96px) 0 clamp(48px, 8vw, 112px); }
